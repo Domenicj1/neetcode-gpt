@@ -9,7 +9,8 @@ class Solution:
         # y_pred: predicted probabilities
         # Hint: clip y_pred to [1e-7, 1 - 1e-7] to avoid log(0)
         # return round(your_answer, 4)
-        #y_pred # "clip" the predicted probabilities so they aren't too large when natural-logged
+        # "clip" the predicted probabilities so they aren't too 
+        # large when natural-logged
         y_pred = np.clip(y_pred, 1e-7, 1 - 1e-7) # stops ln(0) = -inf when predicted probabilities are  0 or 1
         true_class_prob = y_true * np.log(y_pred)
         wrong_class_prob = (1 - y_true) * (np.log(1 - y_pred))
