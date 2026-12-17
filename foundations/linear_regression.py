@@ -6,6 +6,7 @@ class Solution:
     def get_model_prediction(self, X: NDArray[np.float64], weights: NDArray[np.float64]) -> NDArray[np.float64]:
         # X is (n, m), weights is (m,) -> return (n,) predictions
         # Round to 5 decimal places
+        # matmul is matrix-multiplication
         prediction = np.matmul(X, weights) # could also use np.dot(X, weights) or X @ weights
         return np.round(prediction, 5)
 
