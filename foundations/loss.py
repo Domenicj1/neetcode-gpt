@@ -13,7 +13,11 @@ class Solution:
         y_pred = np.clip(y_pred, 1e-7, 1 - 1e-7) # stops ln(0) = -inf when predicted probabilities are  0 or 1
         true_class_prob = y_true * np.log(y_pred)
         wrong_class_prob = (1 - y_true) * (np.log(1 - y_pred))
-        loss = -np.mean(true_class_prob + wrong_class_prob) # negate the mean log-likelihood. this turns maximum likelihood into minimizing NLL (negative log-likelihood)
+        
+        # negate the mean log-likelihood. this turns maximum likelihood into minimizing NLL (negative log-likelihood), 
+        # by the sum of all the observations over n observations, so the mean automatically turns the calculation 
+        # into an error rate
+        loss = -np.mean(true_class_prob + wrong_class_prob)
         return float(np.round(loss, 4))
 
 
